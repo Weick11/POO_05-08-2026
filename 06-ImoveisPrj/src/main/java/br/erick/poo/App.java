@@ -11,10 +11,7 @@ public class App {
         // new Geo(10,20));
 
         try {
-            Imovel i1 = new Residencial("alex",
-                    200,
-                    new Geo(10, 20),
-                    1100);
+            Imovel i1 = new Residencial("alex", 200, new Geo(10, 20), 1100);
             Imovel i2 = new Residencial("hugo",
                     310,
                     new Geo(10, 20),

@@ -2,8 +2,10 @@ package poo.erick.br;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Comparator;
 import java.util.Optional;
 import java.util.OptionalDouble;
+import java.util.stream.Collectors;
 
 public class App {
 
@@ -52,35 +54,32 @@ public class App {
                         c4.forEach(System.out::println);
 
         System.out.println("\n5. Idade média dos gerentes:");
-        lista.stream()
-                        .filter(p -> p.getDpto() == Departamento.GERENCIA)
-                        .mapToInt(Pessoa::getIdade)
-                        .average()
-                        .ifPresentOrElse(
-                        System.out::println,
-                        () -> System.out.println("Nenhum gerente encontrado")
-             );
+        var c5 = lista.stream()
+                .sorted(Comparator.comparingInt(Pessoa::getCodigo));
+                c5.forEach(System.out::println);
 
         System.out.println("\n6. Funcionarios ordenados pelo código:");
-        lista.stream()
-                        .sorted(Comparator.comparingInt(Pessoa::getId))
-                        .forEach(System.out::println);
+        var c6 = lista.stream()
+                .sorted(Comparator.comparingInt(Pessoa::getIdade)
+                        .thenComparing(Pessoa::getNome));
+                c6.forEach(System.out::println);
 
         System.out.println("\n7. Funcionários ordenados pela idade+nome:");
-        lista.stream()
-                        .sorted(Comparator.comparingInt(Pessoa::getIdade)
-                               .thenComparing(Pessoa::getNome))
-                        .forEach(System.out::println);
+        List<Pessoa> funcionariosFinanceiro = lista.stream()
+                .filter(p -> p.getDpto() == Departamento.FINANCEIRO)
+                .collect(Collectors.toList());
+        funcionariosFinanceiro.forEach(System.out::println);
 
         System.out.println("\n8. Criar uma nova lista apenas com os funcionarios do financeiro:");
-        List<Pessoa> c8 = lista.stream()
-                        .filter(p -> p.getDpto() == Departamento.FINANCEIRO)
-                        .collect(Collectors.toList());
-                        c8.forEach(System.out::println);
+        var c7 = lista.stream()
+                .filter( p -> p.getDpto() == Departamento.FINANCEIRO);
+                        c7.forEach(System.out::println);
+
 
         System.out.println("\n9. Nome e setor da pessoa mais jovem:");
         lista.stream()
-                        .min(Comparator.comparingInt(Pessoa::getIdade))
-                        .ifPresent(p -> System.out.println("Nome: " + p.getNome() + " | Setor: " + p.getDpto()));
+                .min(Comparator.comparingInt(Pessoa::getIdade))
+                .ifPresent(p -> System.out.println(
+                        "Nome: " + p.getNome() + ", setor: " + p.getDpto()));
     }
 }
