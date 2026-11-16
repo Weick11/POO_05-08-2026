@@ -9,6 +9,8 @@ public class GerenciadorEventos {
 
     private List<Venda> vendas = new ArrayList<>();
     private List<Evento> eventos = new ArrayList<>();
+    private List<Ingresso> ingressos = new ArrayList<>();
+    private List<ModalidadeEvento> modalidades = new ArrayList<>();
 
     public static GerenciadorEventos getInstance() {
       if (instance == null) {
@@ -54,4 +56,12 @@ public class GerenciadorEventos {
         return vendas;
     }
 
+
+    // --------- Ingressos ----------
+
+    public int contarIngressosPromocionais() {
+        return ingressos.stream()
+            .
+    }filter(i -> i instanceof Promocional)
+            .count();
 }

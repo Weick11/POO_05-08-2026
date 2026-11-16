@@ -3,14 +3,14 @@ package poo.erick.br;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-public class Evento{
+public class Evento implements ModalidadeEvento{
     private String id, titulo, descricao, local;
     private LocalDate data;
     private int capacidade;
-    private BigDecimal precoBase;
+    private double precoBase;
     private LocalTime horarioInicio;
 
-    public Evento(String id, String titulo, String descricao, String local, int capacidade, BigDecimal precoBase, LocalDate data, LocalTime horarioInicio){
+    public Evento(String id, String titulo, String descricao, String local, int capacidade, double precoBase, LocalDate data, LocalTime horarioInicio){
         this.id = id;
         this.titulo = titulo;
         this.descricao = descricao;
@@ -45,7 +45,7 @@ public class Evento{
         return capacidade;
     }
 
-    public BigDecimal getPrecoBase() {
+    public double getPrecoBase() {
         return precoBase;
     }
 
@@ -54,9 +54,17 @@ public class Evento{
     }
 
     public boolean isPassado(){
-        if(LocalTime.now.isAfter(horarioInicio))
+        if(LocalDate.now().isAfter(data))
             return true;
         return false;
     }
 
+    
+
+    @Override
+    public String toString() {
+        return "Evento [id=" + id + ", titulo=" + titulo + ", descricao=" + descricao + ", local=" + local + ", data="
+                + data + ", capacidade=" + capacidade + ", precoBase=" + precoBase + ", horarioInicio=" + horarioInicio
+                + "]";
+    }
 }

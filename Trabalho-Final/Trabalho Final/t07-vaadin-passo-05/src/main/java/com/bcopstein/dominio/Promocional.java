@@ -1,37 +1,22 @@
-package com.bcopstein.dominio;
+package poo.erick.br;
+
+import ch.qos.logback.core.model.processor.EventEvaluatorModelHandler;
 
 public class Promocional extends Ingresso {
-    private final int duracaoEmMinutos;
 
-    public Promocional(String codigo, String titulo, int ano, int duracaoEmMinutos) {
-        super(codigo, titulo, ano);
-        if (duracaoEmMinutos <= 0) {
-            throw new IllegalArgumentException("A duração deve ser positiva");
-        }
-        this.duracaoEmMinutos = duracaoEmMinutos;
+
+    public Promocional(String id, String participante, String cpf, ModalidadeEvento modalidade){
+        super(id, participante, cpf, modalidade);
     }
 
-    public int getDuracaoEmMinutos() {
-        return duracaoEmMinutos;
+
+    public double calcularPreco(Evento evento){
+        if(contarIngressosPromocionais() < getModalidade().getLimitePromo())
+            return (evento.getPrecoBase() * getModalidade().getDescontoPromo())/100;
+        return evento.getPrecoBase();
     }
 
-    @Override
-    public String getTipo() {
-        return "DVD";
-    }
-
-    @Override
-    public int getPrazoEmDias() {
-        return 3;
-    }
-
-    @Override
-    public double getMultaPorDia() {
-        return 2.00;
-    }
-
-    @Override
-    public String getDetalhes() {
-        return "Duração: " + duracaoEmMinutos + " min";
+    public boolean permiteEntradaAntecipada(){
+        return false;
     }
 }

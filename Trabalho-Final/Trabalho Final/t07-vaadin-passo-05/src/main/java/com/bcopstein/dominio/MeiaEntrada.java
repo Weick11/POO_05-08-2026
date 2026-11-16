@@ -1,37 +1,16 @@
-package com.bcopstein.dominio;
+package poo.erick.br;
 
-public class MeiaEntrada extends Ingresso {
-    private final int duracaoEmMinutos;
+public class Inteira extends Ingresso {
 
-    public MeiaEntrada(String codigo, String titulo, int ano, int duracaoEmMinutos) {
-        super(codigo, titulo, ano);
-        if (duracaoEmMinutos <= 0) {
-            throw new IllegalArgumentException("A duração deve ser positiva");
-        }
-        this.duracaoEmMinutos = duracaoEmMinutos;
+    public Inteira(String id, String participante, String cpf, String justificativa){
+        super(id, participante, cpf, justificativa);
     }
 
-    public int getDuracaoEmMinutos() {
-        return duracaoEmMinutos;
+    public double calcularPreco(Evento evento){
+        return evento.getPrecoBase()/2;
     }
 
-    @Override
-    public String getTipo() {
-        return "DVD";
-    }
-
-    @Override
-    public int getPrazoEmDias() {
-        return 3;
-    }
-
-    @Override
-    public double getMultaPorDia() {
-        return 2.00;
-    }
-
-    @Override
-    public String getDetalhes() {
-        return "Duração: " + duracaoEmMinutos + " min";
+    public boolean permiteEntradaAntecipada(){
+        return false;
     }
 }
